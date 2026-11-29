@@ -25,7 +25,7 @@ try {
   await page.goto(origin, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await check('Desktop identity, local fonts and preview metadata', async () => {
-    await expect(page.locator('h1')).toHaveText('Tus espacios.Una nueva formade comprenderlos.');
+    await expect(page.locator('h1')).toHaveText('Tus cámaras pueden hacer mucho más que grabar.');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     await expect(page.locator('.site-shell')).toHaveAttribute('data-motion', 'running');
     return page.evaluate(() => ({ fonts: document.fonts.size, title: document.title }));
@@ -45,20 +45,20 @@ try {
     return { timer: 'Real browser time; 8000ms rotation interval' };
   });
   await check('Four manual scenarios and maturity labels', async () => {
-    const labels = ['Zonas', 'Permanencia', 'Afluencia', 'Caja'];
+    const labels = ['Áreas restringidas', 'Permanencia prolongada', 'Movimiento de clientes', 'Supervisión de caja'];
     for (let index = 0; index < labels.length; index++) {
       await page.getByRole('button', { name: labels[index], exact: true }).click();
       await expect(page.locator('.demo-panel')).toHaveAttribute('data-demo-running', 'false');
       await expect(page.locator('.scenario-selector button').nth(index)).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('.scenario-tag')).toHaveText(index === 0 ? 'Base de piloto' : index === 1 ? 'En validación' : 'Propuesta futura');
-      await expect(page.locator('.scene')).toHaveAccessibleName(/Demo \/ Simulación/);
+      await expect(page.locator('.scenario-tag')).toHaveText(['Base de piloto', 'En validación', 'Capacidad futura', 'Concepto en desarrollo'][index]);
+      await expect(page.locator('.demo-panel .scene')).toHaveAccessibleName(/Demo \/ Simulación/);
       await expect(page.locator('.scenario-selector button').nth(index)).toHaveCSS('background-color', 'rgb(180, 255, 121)');
       await page.locator('.monitor-frame').screenshot({ path: `${directory}/desktop-scenario-${index + 1}.png` });
     }
   });
   await check('Motion moves, pauses without drift and resumes', async () => {
-    await page.getByRole('button', { name: 'Zonas', exact: true }).click();
-    const figure = page.locator('.tracked-person-one');
+    await page.getByRole('button', { name: 'Áreas restringidas', exact: true }).click();
+    const figure = page.locator('.demo-panel .tracked-person-one');
     const transform = () => figure.evaluate(element => getComputedStyle(element).transform);
     const paused = await transform();
     await page.waitForTimeout(250);
@@ -106,10 +106,10 @@ try {
     await expect(page.locator('.site-shell')).toHaveAttribute('data-motion', 'running');
     return 'Controlled visibility event exercises subscription; not physical OS tab lifecycle evidence.';
   });
-  await page.getByRole('button', { name: 'Zonas', exact: true }).click();
+  await page.getByRole('button', { name: 'Áreas restringidas', exact: true }).click();
   await page.locator('.demo-panel').screenshot({ path: `${directory}/desktop-demo.png` });
   await check('Authorized contact destinations and no fictional addresses', async () => {
-    await expect(page.getByRole('link', { name: /Escríbenos sobre Pendiente/ })).toHaveAttribute('href', 'mailto:palmardev.contact@gmail.com?subject=Consulta%20sobre%20Pendiente');
+    await expect(page.getByRole('link', { name: 'Solicitar demostración', exact: true })).toHaveAttribute('href', 'mailto:palmardev.contact@gmail.com?subject=Demostraci%C3%B3n%20de%20Pendiente');
     await expect(page.getByRole('link', { name: '+58 412 640 7010', exact: true })).toHaveAttribute('href', 'tel:+584126407010');
     await expect(page.getByRole('link', { name: /@pendiente.vzla/ })).toHaveAttribute('href', 'https://www.instagram.com/pendiente.vzla/');
     await expect(page.getByRole('link', { name: /Visita La Contra Tech/ })).toHaveAttribute('href', 'https://la-contra-tech.vercel.app');
@@ -158,18 +158,18 @@ try {
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(toggle).toBeFocused();
     await toggle.tap();
-    await mobile.locator('#primary-navigation').getByRole('link', { name: 'Capacidades', exact: true }).tap();
+    await mobile.locator('#primary-navigation').getByRole('link', { name: 'Cómo te ayuda', exact: true }).tap();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
   await mobile.locator('.demo-panel').scrollIntoViewIfNeeded();
-  await mobile.getByRole('button', { name: 'Permanencia', exact: true }).tap();
-  await expect(mobile.getByRole('button', { name: 'Permanencia', exact: true })).toHaveCSS('background-color', 'rgb(180, 255, 121)');
+  await mobile.getByRole('button', { name: 'Permanencia prolongada', exact: true }).tap();
+  await expect(mobile.getByRole('button', { name: 'Permanencia prolongada', exact: true })).toHaveCSS('background-color', 'rgb(180, 255, 121)');
   await mobile.locator('.demo-panel').screenshot({ path: `${directory}/mobile-demo.png` });
   await mobile.locator('.demo-controls').screenshot({ path: `${directory}/mobile-demo-controls.png` });
   await mobile.locator('.monitor-frame').screenshot({ path: `${directory}/mobile-demo-scene.png` });
   await check('Mobile touch scenarios and accessible targets', async () => {
     await expect(mobile.locator('.scenario-tag')).toHaveText('En validación');
-    for (const name of ['Afluencia', 'Caja', 'Zonas']) {
+    for (const name of ['Movimiento de clientes', 'Supervisión de caja', 'Áreas restringidas']) {
       const button = mobile.getByRole('button', { name, exact: true });
       await button.tap();
       await expect(button).toHaveAttribute('aria-pressed', 'true');
@@ -197,8 +197,8 @@ try {
     await reduced.locator('.demo-panel').scrollIntoViewIfNeeded();
     await expect(reduced.locator('.demo-panel')).toHaveAttribute('data-demo-running', 'false');
     expect(await reduced.evaluate(() => document.getAnimations().length)).toBe(0);
-    await reduced.getByRole('button', { name: 'Caja', exact: true }).click();
-    await expect(reduced.locator('.scene')).toHaveClass(/scene--register/);
+    await reduced.getByRole('button', { name: 'Supervisión de caja', exact: true }).click();
+    await expect(reduced.locator('.demo-panel .scene')).toHaveClass(/scene--register/);
     await reduced.locator('.demo-panel').screenshot({ path: `${directory}/mobile-reduced-motion.png` });
     await reducedContext.close();
   });
@@ -207,8 +207,70 @@ try {
     const staticPage = await staticContext.newPage();
     await staticPage.goto(origin);
     await expect(staticPage.locator('h1')).toBeVisible();
-    await expect(staticPage.getByRole('link', { name: /Escríbenos sobre Pendiente/ })).toHaveAttribute('href', /mailto:palmardev/);
+    await expect(staticPage.getByRole('link', { name: 'Solicitar demostración', exact: true })).toHaveAttribute('href', /mailto:palmardev/);
     await staticContext.close();
+  });
+  await check('Commercial journey, disclosure and usable internal destinations', async () => {
+    await expect(page.locator('#que-es')).toContainText('En preparación para experiencias piloto.');
+    await expect(page.locator('#capacidades .capability')).toHaveCount(4);
+    const summary = page.locator('.capability-detail summary').first();
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.capability-detail').first()).toHaveAttribute('open', '');
+    await expect(page.locator('.capability-detail').first()).toContainText('permanencia siguen en validación');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#sectores .audience')).toHaveCount(4);
+    await expect(page.locator('#como-comenzamos li')).toHaveCount(4);
+    await expect(page.locator('#futuro article')).toHaveCount(6);
+    await expect(page.locator('#futuro')).toContainText('No son funciones comerciales disponibles');
+    await expect(page.locator('#futuro')).toContainText('privacidad');
+    const invalid = await page.locator('a[href^="#"]').evaluateAll(links => links.filter(link => !document.getElementById(link.hash.slice(1))).map(link => link.hash));
+    expect(invalid).toEqual([]);
+    expect(await page.locator('form, input, video, iframe').count()).toBe(0);
+    await expect(page.getByRole('link', { name: 'Hablar con nuestro equipo', exact: true })).toHaveAttribute('href', 'tel:+584126407010');
+    return 'Four benefits, four audiences, four steps, six future ideas; all internal links resolve and contact is direct.';
+  });
+  await check('Hero explanatory motion, global pause and off-screen suspension', async () => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(page.locator('.hero-monitor')).toHaveAttribute('data-demo-running', 'true');
+    const transform = () => page.locator('.hero-monitor .tracked-person-one').evaluate(element => getComputedStyle(element).transform);
+    const initial = await transform();
+    await expect.poll(transform).not.toBe(initial);
+    await page.getByRole('button', { name: 'Pausar animaciones', exact: true }).click();
+    const paused = await transform();
+    await page.waitForTimeout(250);
+    expect(await transform()).toBe(paused);
+    await expect(page.locator('.hero-monitor .scene-event')).toHaveCSS('opacity', '1');
+    await page.screenshot({ path: `${directory}/desktop-hero-paused.png` });
+    await page.getByRole('button', { name: 'Reanudar animaciones', exact: true }).click();
+    await expect.poll(transform).not.toBe(paused);
+    await page.locator('#contacto').scrollIntoViewIfNeeded();
+    await expect(page.locator('.hero-monitor')).toHaveAttribute('data-demo-running', 'false');
+    return { pausedTransform: paused, offScreen: 'Hero suspension observed with IntersectionObserver' };
+  });
+  await check('Illustrative counter, event review and footfall chart on mobile', async () => {
+    const detailContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    try {
+      const detail = await detailContext.newPage();
+      await detail.goto(origin, { waitUntil: 'networkidle' });
+      await detail.locator('.demo-panel').scrollIntoViewIfNeeded();
+      await detail.getByRole('button', { name: 'Permanencia prolongada', exact: true }).click();
+      await expect(detail.locator('.demo-panel .dwell-marker')).toBeVisible();
+      await expect(detail.locator('.demo-panel .scene-event')).toContainText('Permanencia para revisar');
+      await detail.getByRole('button', { name: 'Movimiento de clientes', exact: true }).click();
+      await expect(detail.locator('.flow-mobile-preview')).toBeVisible();
+      await expect(detail.locator('.flow-mobile-preview .flow-chart')).toHaveAccessibleName(/inventada/);
+      await detail.locator('.demo-panel').screenshot({ path: `${directory}/mobile-footfall.png` });
+    } finally { await detailContext.close(); }
+  });
+  await check('Full commercial journey captures', async () => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    for (const id of ['capacidades', 'sectores', 'como-comenzamos', 'futuro']) {
+      await page.locator(`#${id}`).screenshot({ path: `${directory}/desktop-${id}.png` });
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.screenshot({ path: `${directory}/desktop-full.png`, fullPage: true });
   });
   await check('No browser errors or third-party background requests', async () => {
     expect(report.errors).toEqual([]);
@@ -225,7 +287,7 @@ console.log(JSON.stringify({ ...report.summary, checks: report.checks.map(({ nam
 if (report.summary.failed) process.exitCode = 1;
 
 async function figureBounds(targetPage) {
-  const bounds = await targetPage.locator('.tracked-person-one').evaluate(element => {
+  const bounds = await targetPage.locator('.demo-panel .tracked-person-one').evaluate(element => {
     const figure = element.querySelector('.person').getBoundingClientRect();
     const tracking = element.querySelector('.tracking-box').getBoundingClientRect();
     return { figure: { x: figure.x, y: figure.y, right: figure.right, bottom: figure.bottom }, tracking: { x: tracking.x, y: tracking.y, right: tracking.right, bottom: tracking.bottom } };

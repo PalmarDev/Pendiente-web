@@ -10,12 +10,12 @@ const body = localFont({
  variable: '--font-copy', display: 'swap', weight: '100 1000',
 });
 export const metadata: Metadata = {
- title:'Pendiente | Visión artificial con contexto · La Contra Tech',
- description:'Explora Pendiente, de La Contra Tech, C.A., impulsado por Vision AI. Base de piloto para personas, zonas, eventos e imágenes de evidencia. Demo simulada.',
+ title:'Pendiente | Tus cámaras pueden hacer mucho más que grabar',
+ description:'Conoce cómo Pendiente busca ayudarte a supervisar tu negocio. Explora ejemplos ilustrativos y conversa con La Contra Tech sobre una demostración o un posible piloto.',
  applicationName:'Pendiente',
  authors:[{name:'La Contra Tech, C.A.',url:'https://la-contra-tech.vercel.app'}],
- openGraph:{title:'Pendiente · Tus espacios, una nueva perspectiva',description:'Personas, zonas y eventos con contexto. Un producto de La Contra Tech, C.A., impulsado por Vision AI. Explora la demo simulada.',type:'website',locale:'es_VE',siteName:'Pendiente'},
- twitter:{card:'summary',title:'Pendiente | La Contra Tech',description:'Visión artificial con contexto. Explora una demo simulada y conoce la base de piloto.'},
+ openGraph:{title:'Tus cámaras pueden hacer mucho más que grabar. | Pendiente',description:'Una forma más inteligente de supervisar tu negocio. Descubre demostraciones ilustrativas y conoce cómo conversar sobre una experiencia piloto.',type:'website',locale:'es_VE',siteName:'Pendiente'},
+ twitter:{card:'summary',title:'Pendiente | La Contra Tech',description:'Conoce nuevas formas de supervisar tu negocio. Ejemplos ilustrativos y preparación para experiencias piloto.'},
  robots:{index:false,follow:false},
 };
 export const viewport: Viewport = {themeColor:'#070b0c',colorScheme:'dark light'};

@@ -24,13 +24,13 @@ Do not run a build and development server against the same `.next` directory sim
 
 ## Explore the site
 
-- The orbital hero introduces Pendiente and its manufacturer.
-- The four selectable CSS scenarios illustrate zones, permanence, footfall and a checkout area. Every scene is labeled **Demo / Simulación**, with its own maturity status. Manual selection pauses the demo; **Reproducir demo** resumes it. The header control pauses page animations.
+- The hero explains that cameras could help identify important situations and shows the existing illustrated shop scene, with its orbital accents retained. **Mira cómo funciona** opens the scenario explorer; **Solicita una demostración** opens contact options.
+- Four selectable CSS scenarios explain restricted areas, prolonged presence, customer movement and checkout supervision. Each contains synthetic people, a camera, a marked area and an illustrative review event. Permanence includes an example timer; footfall includes invented counts and an activity chart on desktop and mobile. Every scene is labeled **Demo / Simulación**, with its own maturity status. Manual selection pauses the demo; **Reproducir demo** resumes it. The header control pauses page animations.
 - System reduced-motion preferences disable continuous animation and scenario rotation; manual selection remains available. The demo suspends outside the viewport and the page suspends when hidden.
-- Capabilities distinguish pilot foundations, validation work and future proposals. The architecture diagram is explicitly conceptual; sectors are use cases, not client references.
+- Four benefit cards offer expandable maturity details. Four original business illustrations show possible audiences rather than customer references. **Cómo comenzar** explains the four steps toward an evaluation; **El futuro de Pendiente** separates six future directions from commercially available capabilities. The camera-to-review diagram explains the proposed approach in everyday language.
 - Owner-provided email, telephone, Instagram and company website live in `src/lib/contact.ts`. Mail and telephone links require a configured application. No contact submission service or tracking is added.
 
-The pilot foundation covers events, person detection, zones and evidence images. Permanence/loitering remains in validation. Footfall, checkout supervision, facial recognition and theft detection are future proposals subject to validation, privacy and authorization. The site promises no certification, guaranteed prevention, automated penalties or uninterrupted surveillance.
+The product is in preparation for pilot experiences. The pilot foundation covers events, person detection, zones and review images. Permanence remains in validation. Footfall is a future capability; checkout supervision is a concept in development. Facial recognition and analysis of situations associated with possible theft remain future directions subject to validation, privacy and authorization. The site promises no certification, guaranteed prevention, automated penalties, universal offline operation or uninterrupted surveillance. A local illustration is not an operational detection result.
 
 ## Browser verification
 
@@ -50,7 +50,7 @@ Space Grotesk and DM Sans are locally served through `next/font/local` from the 
 
 ## Before publication
 
-1. Confirm a public URL for this **Pendiente** site. The supplied company URL is used only as the manufacturer link. Preview metadata and `robots.ts` currently prevent indexing. Set the approved canonical/metadata base, social image and sitemap, then deliberately enable indexing during the authorized release.
+1. The owner supplied `https://pendiente-web.vercel.app/` as the published reference. This refinement preserves preview indexing settings; canonical/social-image/sitemap configuration and deliberately enabling indexing belong to an authorized release. The company URL is used only as the manufacturer link.
 2. Obtain owner review of claims, pilot scope, legal/privacy information and the approved contact destinations. External account ownership and message delivery are not verified by checking link targets.
 3. Complete physical-device and supported-browser review and a manual assistive-technology accessibility assessment. Local performance evidence is a lab observation, not field Core Web Vitals.
 4. Obtain explicit deployment/publication approval. Installing dependencies and local verification do not publish the site.
