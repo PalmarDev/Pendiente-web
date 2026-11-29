@@ -9,6 +9,7 @@ import { BusinessIllustration, GettingStarted, ProductEvolution } from './Commer
 import { useMotionPreference } from './useMotionPreference';
 import { contact } from '@/lib/contact';
 import contactStyles from './ContactSection.module.css';
+import { useInViewport } from './useInViewport';
 
 const capabilities = [
  {icon:ScanEye,name:'Supervisar áreas importantes',text:'Destaca lo que ocurre en lugares que requieren especial atención.',status:'Base piloto',detail:'Presencia de personas en zonas delimitadas. Las reglas de permanencia siguen en validación.'},
@@ -28,6 +29,8 @@ export function PendienteExperience(){
  const [motionPaused, setMotionPaused] = useState(false);
  const menuButtonRef = useRef<HTMLButtonElement>(null);
  const headerRef = useRef<HTMLElement>(null);
+ const contactRef = useRef<HTMLElement>(null);
+ const contactInView = useInViewport(contactRef);
  const motionPreference = useMotionPreference();
  const reducedMotion = motionPreference === 'reduced';
  const motionAllowed = motionPreference === 'running' && !motionPaused;
@@ -106,7 +109,7 @@ export function PendienteExperience(){
     <div><h2 id="about-title">Creado por <em>La Contra Tech.</em></h2><p>Pendiente es un producto de <strong>La Contra Tech, C.A.</strong>, con tecnología de análisis <strong>Vision AI</strong>. Desarrollamos tecnología y software para construir nuevas formas de trabajar y supervisar.</p><a href={contact.companyHref} className="about-link" target="_blank" rel="noopener noreferrer">Visita La Contra Tech <ArrowRight size={18}/><span className="sr-only"> (abre una pestaña nueva)</span></a></div>
     <div className="about-brand"><Image src="/branding/la-contra-tech.png" alt="La Contra Tech, C.A." width={420} height={420} sizes="(max-width: 850px) 80vw, 420px" className="company-logo"/><small>TECNOLOGÍA · SOFTWARE · INTELIGENCIA ARTIFICIAL</small></div>
    </div></section>
-   <section className={`contact-section ${contactStyles.section}`} id="contacto" aria-labelledby="contact-title"><div className={contactStyles.inner}>
+   <section className={`contact-section ${contactStyles.section}`} ref={contactRef} data-contact-visible={contactInView} id="contacto" aria-labelledby="contact-title"><div className={contactStyles.inner}>
     <div className={contactStyles.decor} aria-hidden="true"><div/><div/><div/></div>
     <h2 className={contactStyles.title} id="contact-title">¿Qué te gustaría supervisar mejor en tu negocio?</h2><p className={contactStyles.description}>Cuéntanos qué espacio deseas supervisar. Te ayudaremos a explorar cómo Pendiente podría adaptarse a tus necesidades.</p>
     <div className={contactStyles.actions}><div className={contactStyles.buttons}><a className={`${contactStyles.button} ${contactStyles.primary}`} href={`mailto:${contact.email}?subject=Demostraci%C3%B3n%20de%20Pendiente`}><Mail size={18}/>Solicitar demostración <ArrowRight size={18}/></a><a className={`${contactStyles.button} ${contactStyles.secondary}`} href={contact.phoneHref}><Phone size={18}/>Hablar con nuestro equipo</a></div><a className={contactStyles.email} href={`mailto:${contact.email}`}>{contact.email}</a><div className={contactStyles.channels}><a href={contact.phoneHref}><Phone size={17}/>{contact.phone}</a><a href={contact.instagramHref} target="_blank" rel="noopener noreferrer"><Instagram size={17}/>{contact.instagram}<span className="sr-only"> (abre una pestaña nueva)</span></a></div><small className={contactStyles.privacy}>Tu información se tratará con cuidado. No necesitas enviar grabaciones ni datos sensibles para solicitar información.</small></div>

@@ -132,14 +132,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .title, .buttons {
-      animation: contact-arrive linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
-    }
-    .buttons:focus-within { animation: none; }
+  /* The existing clipping ancestors capture view() timelines, so use the shared viewport observer. */
+  .section[data-contact-visible="true"] .title,
+  .section[data-contact-visible="true"] .buttons {
+    animation: contact-arrive .65s cubic-bezier(.16, 1, .3, 1) both;
   }
+  .section[data-contact-visible="true"] .buttons { animation-delay: .1s; }
+  .section[data-contact-visible="true"] .buttons:focus-within { animation: none; }
 }
 
 @keyframes contact-arrive {

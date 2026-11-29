@@ -94,22 +94,30 @@ try {
     try {
       const motion = await motionContext.newPage();
       await motion.goto(origin, { waitUntil: 'networkidle' });
+      await motion.evaluate(() => document.fonts.ready);
       const heading = motion.locator('#contact-title');
-      const target = await heading.boundingBox();
-      const supported = await motion.evaluate(() => CSS.supports('(animation-timeline: view()) and (animation-range: entry)'));
-      await motion.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), target.y - 1000 + 45);
-      if (supported) {
-        const intermediate = await heading.evaluate(element => ({ opacity: Number(getComputedStyle(element).opacity), transform: getComputedStyle(element).transform }));
-        expect(intermediate.opacity).toBeGreaterThanOrEqual(.85);
-        expect(intermediate.opacity).toBeLessThan(1);
-        await motion.screenshot({ path: `${directory}/entry-intermediate.png` });
-        await motion.locator('#contacto').scrollIntoViewIfNeeded();
-        await expect(heading).toHaveCSS('opacity', '1');
-        await expect(heading).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
-        await motion.getByRole('button', { name: 'Pausar animaciones', exact: true }).click();
-        await expect(motion.locator('.site-shell')).toHaveAttribute('data-motion', 'paused');
-      }
-      return { supported, fallback: 'Visible static content when scroll timelines are unavailable; no polyfill.' };
+      const target = await motion.locator('#contacto').boundingBox();
+      await motion.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), target.y - 1000 + target.height * .13);
+      await expect(motion.locator('#contacto')).toHaveAttribute('data-contact-visible', 'true');
+      await expect.poll(() => heading.evaluate(element => element.getAnimations().length)).toBe(1);
+      const firstTime = await heading.evaluate(element => Number(element.getAnimations()[0].currentTime));
+      await expect.poll(() => heading.evaluate(element => Number(element.getAnimations()[0].currentTime))).toBeGreaterThan(firstTime);
+      const intermediate = await heading.evaluate(element => {
+        const animation = element.getAnimations()[0];
+        animation.pause();
+        animation.currentTime = 200;
+        return { opacity: Number(getComputedStyle(element).opacity), transform: getComputedStyle(element).transform };
+      });
+      expect(intermediate.opacity).toBeGreaterThanOrEqual(.85);
+      expect(intermediate.opacity).toBeLessThan(1);
+      await motion.locator('#contacto').screenshot({ path: `${directory}/entry-intermediate.png` });
+      await heading.evaluate(element => element.getAnimations()[0].play());
+      await motion.locator('#contacto').scrollIntoViewIfNeeded();
+      await expect(heading).toHaveCSS('opacity', '1');
+      await expect(heading).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+      await motion.getByRole('button', { name: 'Pausar animaciones', exact: true }).click();
+      await expect(motion.locator('.site-shell')).toHaveAttribute('data-motion', 'paused');
+      return { intermediate, observation: 'Observed real clock progression, then controlled seek to inspect an intermediate frame. Shared IntersectionObserver preserves existing clipping ancestors.' };
     } finally { await motionContext.close(); }
   });
   await check('No runtime errors', async () => { expect(report.errors).toEqual([]); });
